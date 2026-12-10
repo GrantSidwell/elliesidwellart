@@ -60,9 +60,12 @@
   .site-nav a { text-decoration: none; color: var(--muted); }
   .site-nav a:hover { color: var(--ink); }
 
+  /* Banner strip across the top */
+  .banner img { width: 100%; height: auto; }
+
   /* Intro */
   .intro {
-    padding: clamp(3rem, 10vw, 8rem) var(--gutter) clamp(2.5rem, 7vw, 5rem);
+    padding: clamp(2rem, 5vw, 4rem) var(--gutter) clamp(2.5rem, 7vw, 5rem);
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     gap: clamp(2rem, 6vw, 6rem); align-items: start;
   }
@@ -84,7 +87,8 @@
   .signup button:hover { background: var(--accent); }
   .intro .signup-note { font-size: .9rem; margin-top: .6rem; min-height: 1.4em; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .intro .bio { padding-top: clamp(0rem, 1.5vw, 1rem); }
+  .intro .bio { padding-top: clamp(0rem, 1.5vw, 1rem); display: grid; grid-template-columns: clamp(7rem, 12vw, 11rem) minmax(0, 1fr); gap: clamp(1rem, 2.5vw, 2rem); align-items: start; }
+  .intro .bio-photo { width: 100%; height: auto; box-shadow: 0 1px 2px rgba(20,30,28,.12), 0 8px 20px -10px rgba(20,30,28,.25); }
   .intro .bio p { color: var(--ink); font-size: 1.0625rem; max-width: 38rem; margin: 0 0 1.1rem; }
   .intro .bio p:last-child { margin-bottom: 0; }
 
@@ -139,7 +143,7 @@
 
   /* Group of small works (e.g. a series) */
   .work.group { grid-template-columns: 1fr; align-items: start; }
-  .group-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
+  .group-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
   .group-grid figure { margin: 0; }
   .group-grid { align-items: end; }
   .group-grid img { width: 100%; height: auto; box-shadow: 0 1px 2px rgba(20,30,28,.12), 0 8px 20px -10px rgba(20,30,28,.25); }
@@ -216,6 +220,8 @@
     .work { grid-template-columns: 1fr; }
     .group-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .intro { grid-template-columns: 1fr; }
+    .intro .bio { grid-template-columns: 1fr; }
+    .intro .bio-photo { max-width: 12rem; }
     .work.solo .caption { grid-column: 1; }
     .commissions { grid-template-columns: 1fr; }
     .site-nav { gap: 1.25rem; }
@@ -235,6 +241,7 @@
 </header>
 
 <main id="top">
+  <div class="banner"><img src="images/pink-horizon-slice.jpg" alt="Detail of Pink Horizon, painting by Ellie Sidwell"></div>
   <section class="intro">
     <div>
       <h1>Ellie Sidwell</h1>
@@ -249,9 +256,12 @@
       <p class="signup-note" id="signup-note" role="status"></p>
     </div>
     <div class="bio">
+      <img class="bio-photo" src="images/ellie-with-painting.jpg" alt="Ellie Sidwell with one of her paintings">
+      <div class="bio-text">
       <p>I'm an artist inspired by the beauty of the natural landscape, the changing seasons and the little details that make a place feel special. My work explores colour, texture and atmosphere, creating expressive contemporary interpretations of the British countryside. I love the freedom of loose brushstrokes, building layers using collage, allowing a painting to evolve organically, capturing not just how a landscape looks but how it feels.</p>
       <p>I'm drawn to the contrast between light and shade, open skies, winding paths, fields and seascapes. My paintings are often abstract or semi abstract with emphasis on movement, energy and the emotion of a place.</p>
       <p>I create original paintings for people who want to bring colour, character and a connection to nature into their homes. I believe art we have in our homes should bring us joy every day.</p>
+      </div>
     </div>
   </section>
 
@@ -303,6 +313,18 @@
   const EMAIL = "ellie.r.sidwell@gmail.com";
   const artworks = [
     /* ---------- Seascapes ---------- */
+    {
+      section: "seascapes",
+      title: "Moments of Joy",
+      details: "Original painting. Acrylic and mixed media on canvas",
+      size: "101 × 76 cm (40 × 30 in)",
+      notes: ["Unframed."],
+      price: "£850",
+      status: "available",
+      image: "images/moments-of-joy.jpg",
+      room: "images/moments-of-joy-wall.jpg",
+      roomCaption: "Moments of Joy on the wall."
+    },
     {
       section: "seascapes",
       title: "Tidal Light",
@@ -385,6 +407,54 @@
     /* ---------- Landscapes ---------- */
     {
       section: "landscapes",
+      title: "Chobham Common 5 & 6",
+      columns: 3,   /* two paintings with the wall picture beside them */
+      tileAspect: "7 / 10",
+      group: [5, 6].map(n => ({
+        title: "Chobham Common " + n,
+        image: "images/chobham-common-" + n + ".jpg",
+        beside: n === 6 ? { image: "images/chobham-common-5-6-wall.jpg", caption: "Chobham Common 5 & 6 on the wall" } : null
+      })),
+      info: [
+        "Original paintings. Acrylic on canvas.",
+        "Size: 18 × 25 cm",
+        "Sold individually or as a group.",
+        "Unframed but includes a white mount."
+      ],
+      price: "£56 each (or both for £100)",
+      status: "available"
+    },
+    {
+      section: "landscapes",
+      title: "Golden Ground",
+      details: "Original painting. Acrylic and mixed media on canvas",
+      size: "77 × 77 cm (30 × 30 in)",
+      notes: ["Unframed."],
+      price: "£725",
+      status: "available",
+      image: "images/golden-ground.jpg",
+      room: "images/golden-ground-wall.jpg",
+      roomCaption: "Golden Ground on the wall."
+    },
+    {
+      section: "landscapes",
+      title: "Among the Grasses & Water's Edge",
+      columns: 3,
+      group: [
+        { title: "Among the Grasses", image: "images/among-the-grasses.jpg" },
+        { title: "Water's Edge", image: "images/waters-edge.jpg",
+          beside: { image: "images/among-the-grasses-waters-edge-wall.jpg", caption: "Among the Grasses & Water's Edge on the wall" } }
+      ],
+      info: [
+        "Original paintings. Acrylic and mixed media on canvas.",
+        "Size: 29 × 20 cm",
+        "Unframed but includes a white mount."
+      ],
+      price: "£72 each (or both for £120)",
+      status: "available"
+    },
+    {
+      section: "landscapes",
       title: "Between the Hills",
       details: "Acrylic on canvas",
       size: "40 × 20 in (102 × 51 cm)",
@@ -457,7 +527,7 @@
       details: "Acrylic on canvas",
       size: "40 × 20 in (102 × 51 cm)",
       price: "£650",
-      status: "available",
+      status: "sold",
       image: "images/after-glow.jpg",
       room: "images/artwork-02-room.jpg",
       setting: "living room"
@@ -468,7 +538,7 @@
       details: "Acrylic on canvas",
       size: "30 × 20 in (76 × 51 cm)",
       price: "£484",
-      status: "available",
+      status: "sold",
       image: "images/artwork-04.jpg",
       room: "images/artwork-04-room.jpg",
       setting: "living room"
@@ -479,7 +549,7 @@
       details: "Acrylic on canvas",
       size: "30 × 20 in (76 × 51 cm)",
       price: "£484",
-      status: "available",
+      status: "sold",
       image: "images/blue-shift.jpg",
       room: "images/artwork-03-room.jpg",
       setting: "living room"
@@ -490,7 +560,7 @@
       details: "Acrylic on canvas",
       size: "30 × 20 in (76 × 51 cm)",
       price: "£484",
-      status: "available",
+      status: "sold",
       image: "images/artwork-05.jpg",
       room: "images/artwork-05-room.jpg",
       setting: "bedroom"
@@ -528,7 +598,7 @@
           </figure></li>`).join("");
     return `
       <article class="work group">
-        <ul class="group-grid${a.tileAspect ? " even" : ""}"${a.tileAspect ? ` style="--tile-aspect: ${a.tileAspect}"` : ""}>${tiles}
+        <ul class="group-grid${a.tileAspect ? " even" : ""}" style="${a.tileAspect ? `--tile-aspect: ${a.tileAspect};` : ""}${a.columns ? `--cols: ${a.columns};` : ""}">${tiles}
         </ul>
         ${a.room ? `<figure class="room">
           <button class="view" data-i="${i}" data-view="room" aria-label="View ${esc(a.title)} on a wall">
