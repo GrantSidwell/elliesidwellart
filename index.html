@@ -689,7 +689,9 @@
 
   const tabs = document.getElementById("tabs");
   tabs.innerHTML = SECTIONS.map(sec => {
-    const n = artworks.filter(a => a.section === sec.id && !a.scene).length;
+    /* count every painting, sold or available: a group counts each of its paintings */
+    const n = artworks.filter(a => a.section === sec.id && !a.scene)
+      .reduce((sum, a) => sum + (a.group ? a.group.length : 1), 0);
     return `<button type="button" role="tab" id="tab-${sec.id}" data-section="${sec.id}" aria-controls="work" aria-selected="false">${sec.label}${n ? `<span class="count">${n}</span>` : ""}</button>`;
   }).join("");
 
