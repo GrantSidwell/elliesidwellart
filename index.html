@@ -407,6 +407,31 @@
     /* ---------- Landscapes ---------- */
     {
       section: "landscapes",
+      title: "The Heather Path, Where the Light Falls, The Last of Summer, Gorse, Across the Common & Horsell Common Sand Pit",
+      columns: 4,   /* each painting with its own wall picture beside it */
+      group: [
+        ["The Heather Path", "the-heather-path"],
+        ["Where the Light Falls", "where-the-light-falls"],
+        ["The Last of Summer", "the-last-of-summer"],
+        ["Gorse", "gorse"],
+        ["Across the Common", "across-the-common"],
+        ["Horsell Common Sand Pit", "horsell-common-sand-pit"]
+      ].map(([title, file]) => ({
+        title,
+        image: "images/" + file + ".jpg",
+        beside: { image: "images/" + file + "-wall.jpg", caption: title + " on the wall" }
+      })),
+      info: [
+        "Original paintings. Acrylic on canvas.",
+        "Size: 27 × 20 cm",
+        "Sold individually or as a group of 6.",
+        "Unframed but includes a white mount."
+      ],
+      price: "£65 each (or all 6 for £350)",
+      status: "available"
+    },
+    {
+      section: "landscapes",
       title: "Chobham Common 5 & 6",
       columns: 3,   /* two paintings with the wall picture beside them */
       tileAspect: "7 / 10",
@@ -609,7 +634,7 @@
         <div class="caption">
           <div>
             <h2>${esc(a.title)}</h2>
-            <ul class="group-info">${a.info.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+            <ul class="group-info">${a.info.map((t, n) => `<li>${esc(t)}${n === 0 && a.status === "available" ? " Available" : ""}</li>`).join("")}</ul>
             ${a.price ? `<p class="price">${esc(a.price)}</p>` : ""}
           </div>
           <a class="enquire" href="mailto:${EMAIL}?subject=${subject}">Enquire about these pieces</a>
@@ -664,7 +689,9 @@
 
   const tabs = document.getElementById("tabs");
   tabs.innerHTML = SECTIONS.map(sec => {
-    const n = artworks.filter(a => a.section === sec.id && !a.scene).length;
+    /* count every painting, sold or available: a group counts each of its paintings */
+    const n = artworks.filter(a => a.section === sec.id && !a.scene)
+      .reduce((sum, a) => sum + (a.group ? a.group.length : 1), 0);
     return `<button type="button" role="tab" id="tab-${sec.id}" data-section="${sec.id}" aria-controls="work" aria-selected="false">${sec.label}${n ? `<span class="count">${n}</span>` : ""}</button>`;
   }).join("");
 
