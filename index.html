@@ -634,7 +634,7 @@
         <div class="caption">
           <div>
             <h2>${esc(a.title)}</h2>
-            <ul class="group-info">${a.info.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+            <ul class="group-info">${a.info.map((t, n) => `<li>${esc(t)}${n === 0 && a.status === "available" ? " Available" : ""}</li>`).join("")}</ul>
             ${a.price ? `<p class="price">${esc(a.price)}</p>` : ""}
           </div>
           <a class="enquire" href="mailto:${EMAIL}?subject=${subject}">Enquire about these pieces</a>
